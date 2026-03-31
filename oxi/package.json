@@ -1,0 +1,90 @@
+{
+  "name": "copilot-antigravity-insights",
+  "displayName": "Copilot Antigravity Insights",
+  "description": "Premium GitHub Copilot Quota viewer inspired by Antigravity Panel",
+  "version": "1.0.1",
+  "publisher": "fabio",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "copilot-antigravity",
+          "title": "Copilot Insights",
+          "icon": "$(graph)"
+        }
+      ]
+    },
+    "views": {
+      "copilot-antigravity": [
+        {
+          "type": "webview",
+          "id": "copilot.antigravity.sidebar",
+          "name": "Dashboard",
+          "icon": "$(graph)"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "copilot-antigravity.refresh",
+        "title": "Refresh Quota",
+        "category": "Copilot Antigravity",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "copilot-antigravity.sidebar.focus",
+        "title": "Focus Copilot Insights Sidebar",
+        "category": "Copilot Antigravity"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "copilot-antigravity.refresh",
+          "when": "view == copilot.antigravity.sidebar",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Copilot Insights",
+      "properties": {
+        "copilot-antigravity.language": {
+          "type": "string",
+          "default": "pt-br",
+          "enum": [
+            "pt-br",
+            "en"
+          ],
+          "description": "Language for the Copilot Insights Dashboard"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "node ./esbuild.js",
+    "watch": "node ./esbuild.js --watch",
+    "package": "node ./esbuild.js --production"
+  },
+  "dependencies": {
+    "@vscode/codicons": "^0.0.36",
+    "lit": "^3.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.x",
+    "@types/vscode": "^1.80.0",
+    "esbuild": "^0.23.0",
+    "typescript": "^5.5.3"
+  }
+}

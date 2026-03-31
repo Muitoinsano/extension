@@ -1,0 +1,229 @@
+:root {
+  --antigravity-font-scale: 1;
+}
+body {
+  font-family: var(--vscode-font-family);
+  padding: 0;
+  margin: 0;
+  color: var(--vscode-foreground);
+  overflow: hidden;
+  height: 100vh;
+}
+app-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* User Info Card */
+.user-info-card {
+  padding: 10px 14px;
+  background: var(--vscode-sideBar-background);
+  border: 1px solid var(--vscode-widget-border, rgba(255, 255, 255, 0.25));
+  border-radius: 4px;
+  margin: 10px 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+.user-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.user-profile-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+}
+.user-header .codicon {
+  font-size: 1.25em;
+  color: var(--vscode-foreground);
+  opacity: 0.9;
+}
+.user-email {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--vscode-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tier-badge {
+  padding: 4px 12px;
+  border-radius: 3px;
+  background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+.user-label {
+  color: var(--vscode-foreground);
+  min-width: 40px;
+  opacity: 0.8;
+}
+.user-value {
+  color: var(--vscode-foreground);
+  font-weight: 500;
+}
+
+/* Gauge SVG Area (Semi-arc) */
+.pies-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  justify-items: center;
+  gap: 0.9rem 0.45rem;
+  padding: 1.2rem 0.6rem 0.75rem;
+  background: var(--vscode-sideBar-background);
+  border-bottom: 1px solid var(--vscode-widget-border);
+}
+.style-semi-arc .gauge-visual {
+  width: 100px;
+  height: 60px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.gauge-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.gauge-track-bg {
+  fill: none;
+  stroke: var(--vscode-widget-border);
+  stroke-width: 8;
+  stroke-linecap: round;
+  opacity: 0.15;
+}
+.gauge-fill {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 0 1px currentColor) drop-shadow(0 0 2px currentColor);
+}
+.gauge-center-text {
+  position: absolute;
+  top: 66%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  pointer-events: none;
+  color: var(--vscode-foreground);
+}
+.gauge-value {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.gauge-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 4px;
+}
+.gauge-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--vscode-foreground);
+  text-align: center;
+  min-height: 2.4rem;
+  opacity: 0.9;
+}
+
+/* Actions Card / Trend Analysis */
+.action-card {
+  margin: 8px;
+  padding: 8px;
+  background: var(--vscode-sideBar-background);
+  border: 1px solid var(--vscode-widget-border, rgba(255, 255, 255, 0.15));
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+.action-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--vscode-foreground);
+  margin-bottom: 8px;
+}
+.action-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-foreground);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: all 0.15s ease;
+}
+.action-btn:hover {
+  background: var(--vscode-button-secondaryHoverBackground);
+}
+
+.trend-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+}
+.trend-row {
+  display: flex;
+  justify-content: space-between;
+}
+.trend-label {
+  color: var(--vscode-foreground);
+  opacity: 0.8;
+}
+.trend-value {
+  font-weight: 600;
+  font-family: var(--vscode-editor-font-family, monospace);
+}
+
+/* Loading state */
+.loading {
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  color: var(--vscode-foreground);
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
